@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto</title>
+  <link rel="stylesheet" href="{% static 'formulario/css/styles.css' %}">
+</head>
+<body>
+  <main class="card">
+    <header class="card__header">
+      <h1>Contáctanos</h1>
+      <p>Déjanos tu mensaje y te responderemos pronto.</p>
+    </header>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert--{{ message.tags }}" role="status">
+          <span class="alert__icon">✔</span>
+          <p>{{ message }}</p>
+          <button type="button" class="alert__close" aria-label="Cerrar">&times;</button>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form id="contact-form" method="post" action="{% url 'index' %}" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="name">Nombre</label>
+        <input type="text" id="name" name="name" maxlength="50" required
+               placeholder="Tu nombre" value="{{ data.name|default:'' }}"
+               class="{% if errors.name %}invalid{% endif %}">
+        <span class="error" data-for="name">{{ errors.name|default:'' }}</span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" maxlength="100" required
+               placeholder="tucorreo@ejemplo.com" value="{{ data.email|default:'' }}"
+               class="{% if errors.email %}invalid{% endif %}">
+        <span class="error" data-for="email">{{ errors.email|default:'' }}</span>
+      </div>
+
+      <div class="field">
+        <label for="msg">Mensaje</label>
+        <textarea id="msg" name="msg" rows="5" maxlength="1000" required
+                  placeholder="Escribe tu mensaje..."
+                  class="{% if errors.msg %}invalid{% endif %}">{{ data.msg|default:'' }}</textarea>
+        <div class="field__footer">
+          <span class="error" data-for="msg">{{ errors.msg|default:'' }}</span>
+          <span id="msg-counter" class="counter">0 / 1000</span>
+        </div>
+      </div>
+
+      <button type="submit" id="btn-guardar" class="btn">Guardar</button>
+    </form>
+  </main>
+
+  <script src="{% static 'formulario/js/main.js' %}"></script>
+</body>
+</html>
